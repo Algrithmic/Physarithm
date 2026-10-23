@@ -4,7 +4,8 @@
 #include <array>
 
 #include "GL/Program.hpp"
-#include "GL/Vertex.hpp"
+#include "GL/VertexArray.hpp"
+#include "GL/VertexBuffer.hpp"
 
 
 namespace Simulation {

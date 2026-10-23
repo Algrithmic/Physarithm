@@ -7,7 +7,8 @@ extern "C" {
 #include "Simulation/Physarum.hpp"
 #include "GL/Program.hpp"
 #include "GL/Shader.hpp"
-#include "GL/Vertex.hpp"
+#include "GL/VertexArray.hpp"
+#include "GL/VertexBuffer.hpp"
 
 
 namespace Simulation {

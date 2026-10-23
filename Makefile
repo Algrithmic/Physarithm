@@ -33,6 +33,10 @@ DEPS    := $(OBJECTS:.o=.d)
 .PHONY: all clean rebuild
 
 all: $(TARGET)
+ifneq ($(findstring MINGW64, $(UNAME_S)), ) # DLLs must be next to the executable on Windows
+	cp -r $(VENDOR_DIR)/GLFW/libraries/windows/* $(BUILD_DIR)/
+	cp -r $(VENDOR_DIR)/GLAD/libraries/windows/* $(BUILD_DIR)/
+endif
 
 $(TARGET): $(OBJECTS)
 	$(CXX) $(OBJECTS) -o $@ $(LDLIBS) $(LDFLAGS)
@@ -42,7 +46,7 @@ $(BUILD_DIR)/%.o: $(SOURCE_DIR)/%.cpp
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(BUILD_DIR) $(TARGET)
+	rm -rf $(BUILD_DIR)/*
 
 rebuild: clean
 	$(MAKE) all
