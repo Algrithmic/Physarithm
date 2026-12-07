@@ -7,9 +7,8 @@ extern "C" {
 #include "GL/VertexBuffer.hpp"
 
 namespace GL {
-    // VertexBuffer Class definitions
-    VertexBuffer::VertexBuffer() : Buffer(GL_ARRAY_BUFFER)  
-    {   
+    // VertexBuffer class definitions
+    VertexBuffer::VertexBuffer() : Buffer(GL_ARRAY_BUFFER) {
         // Constructor
     }
 }

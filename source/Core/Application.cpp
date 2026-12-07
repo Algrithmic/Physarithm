@@ -9,21 +9,24 @@ extern "C" {
 #include "Core/Application.hpp"
 
 namespace Core {
-    Application::Application() : 
-        m_state(State::UNINITIALIZED), 
-        m_window("Physarithm"),
-        m_physarum()
-    {
+    static constexpr std::uint32_t NUM_ENTITIES = 500;
 
+    Application::Application() :
+        state_(State::UNINITIALIZED),
+        window_("Physarithm"),
+        physarum_(NUM_ENTITIES,
+                  window_.FrameBufferWidth(),
+                  window_.FrameBufferHeight()) {
     }
 
-    void Application::run() {
-        while(!glfwWindowShouldClose(m_window.handle())) {
+    void Application::Run() {
+        while(!glfwWindowShouldClose(window_.Handle())) {
             glClear(GL_COLOR_BUFFER_BIT);
             
-            glDrawArrays(GL_TRIANGLES, 0, 3);
+            glPointSize(5.0f);
+            glDrawArrays(GL_POINTS, 0, NUM_ENTITIES);
 
-            glfwSwapBuffers(m_window.handle());
+            glfwSwapBuffers(window_.Handle());
             glfwPollEvents();
         }
     }

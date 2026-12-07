@@ -6,16 +6,14 @@ extern "C" {
 
 #include "GL/StorageBuffer.hpp"
 
-namespace GL
-{
-    StorageBuffer::StorageBuffer() : 
-        Buffer(GL_SHADER_STORAGE_BUFFER) 
-    { 
-        // Constructor 
+namespace GL {
+    StorageBuffer::StorageBuffer() :
+        Buffer(GL_SHADER_STORAGE_BUFFER) {
+        // Constructor
     }
-    
-    void StorageBuffer::bindBase(GLuint index) const noexcept {
-        bind();
-        glBindBufferBase(GL_SHADER_STORAGE_BUFFER, index, m_id);
+
+    void StorageBuffer::BindBase(GLuint index) const noexcept {
+        Bind();
+        glBindBufferBase(GL_SHADER_STORAGE_BUFFER, index, id_);
     }
 }

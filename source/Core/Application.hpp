@@ -1,5 +1,5 @@
-#ifndef APPLICATION_HPP
-#define APPLICATION_HPP
+#ifndef CORE_APPLICATION_HPP
+#define CORE_APPLICATION_HPP
 
 #include <cstdint>
 
@@ -17,16 +17,16 @@ namespace Core {
 
     class Application {
     private:
-        State  m_state;
-        Window m_window;
-        Simulation::Physarum m_physarum;
+        State  state_;
+        Window window_;
+        Simulation::Physarum physarum_;
             
     public:
         Application();
-        void run(void);
+        void Run(void);
 
-        State getState(void) const  { return m_state;  }
-        void  setState(State state) { m_state = state; }
+        State GetState(void) const  { return state_;  }
+        void  SetState(State state) { state_ = state; }
     };
 }
 #endif

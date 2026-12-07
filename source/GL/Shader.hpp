@@ -10,15 +10,15 @@ namespace GL {
 
     class Shader {
     private:
-        GLuint m_shaderid;
+        GLuint shaderid_;
     public:
         explicit Shader(std::filesystem::path filename);
         ~Shader();
 
-        Shader(Shader const &)             = delete;
-        Shader &operator =(Shader const &) = delete;
+        Shader(Shader const &)            = delete;
+        Shader &operator=(Shader const &) = delete;
 
-        GLuint shaderID(void) const noexcept { return m_shaderid; }
+        GLuint ShaderId(void) const noexcept { return shaderid_; }
     };
 }
 

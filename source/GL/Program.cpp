@@ -30,41 +30,49 @@ namespace {
 
 namespace GL {
     Program::Program(Shader const &vertex, Shader const &fragment) {
-        m_progid = glCreateProgram();
-    
+        progid_ = glCreateProgram();
+
         // Successful compilation
-        glAttachShader(m_progid, vertex.shaderID());
-        glAttachShader(m_progid, fragment.shaderID());
+        glAttachShader(progid_, vertex.ShaderId());
+        glAttachShader(progid_, fragment.ShaderId());
 
-        // link
-        glLinkProgram(m_progid);
+        // Link
+        glLinkProgram(progid_);
 
-        if (!programCompilationStatus(m_progid)) {
-            glDeleteProgram(m_progid);
+        if (!programCompilationStatus(progid_)) {
+            glDeleteProgram(progid_);
             throw std::runtime_error("Shader Program Compilation Failure");
         }
     }
 
     Program::Program(Shader const &compute) {
-        m_progid = glCreateProgram();
-    
+        progid_ = glCreateProgram();
+
         // Successful compilation
-        glAttachShader(m_progid, compute.shaderID());
+        glAttachShader(progid_, compute.ShaderId());
 
-        // link
-        glLinkProgram(m_progid);
+        // Link
+        glLinkProgram(progid_);
 
-        if (!programCompilationStatus(m_progid)) {
-            glDeleteProgram(m_progid);
+        if (!programCompilationStatus(progid_)) {
+            glDeleteProgram(progid_);
             throw std::runtime_error("Shader Program Compilation Failure");
         }
     }
 
     Program::~Program() {
-        glDeleteProgram(m_progid);
+        glDeleteProgram(progid_);
     }
 
-    void Program::use(void) const {
-        glUseProgram(m_progid);
+    GLsizei Program::GetUniformLocation(GLchar const *name) {
+        return glGetUniformLocation(progid_, name);
+    }
+
+    void Program::SetUniformMatrix4(GLint location, GLsizei count, GLboolean transpose, GLfloat const *value) {
+        glUniformMatrix4fv(location, count, transpose, value);
+    }
+
+    void Program::Use(void) const {
+        glUseProgram(progid_);
     }
 }

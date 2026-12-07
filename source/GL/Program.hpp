@@ -6,23 +6,34 @@
 namespace GL {
     // Forward declarations
     class Shader;
-    typedef unsigned int GLuint;
-
+    typedef unsigned  int GLuint;
+    typedef           int GLsizei;
+    typedef          char GLchar;
+    typedef unsigned char GLboolean;
+    typedef           int GLint;
+    typedef         float GLfloat;
     
     class Program {
     private:
-        GLuint m_progid;
+        GLuint progid_;
+
     public:
         // Constructor reads and builds the shader
         Program(Shader const &vertex, Shader const &fragment);
         explicit Program(Shader const &compute);
-        ~Program();
+        ~Program(); // Destructor
 
         Program(Program const &)            = delete;
-        Program& operator=(Program const &) = delete;
+        Program &operator=(Program const &) = delete;
 
-        void use(void) const;
-        GLuint id(void) const { return m_progid; }
+        GLsizei GetUniformLocation(GLchar const *name);
+        void SetUniformMatrix4(GLint location,
+                               GLsizei count,
+                               GLboolean transpose,
+                               GLfloat const *value);
+
+        void Use(void) const;
+        GLuint Id(void) const { return progid_; }
     };
 }
 

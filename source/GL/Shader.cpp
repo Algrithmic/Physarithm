@@ -27,7 +27,7 @@ namespace {
         return success;
     }
 
-    const std::unordered_map<std::string, GLenum> shader_type = {
+    std::unordered_map<std::string, GLenum> const shader_type = {
         { ".vert", GL_VERTEX_SHADER   },
         { ".frag", GL_FRAGMENT_SHADER },
         { ".comp", GL_COMPUTE_SHADER  }
@@ -50,18 +50,18 @@ namespace GL {
 
         ihandle.close();
 
-        m_shaderid = glCreateShader(shader_type.at(filepath.extension().string()));
+        shaderid_ = glCreateShader(shader_type.at(filepath.extension().string()));
         char const *source = contents.c_str();
-        glShaderSource(m_shaderid, 1, &source, nullptr);
-        glCompileShader(m_shaderid);
+        glShaderSource(shaderid_, 1, &source, nullptr);
+        glCompileShader(shaderid_);
 
-        if (!shaderCompilationStatus(m_shaderid, filepath.filename().string())) {
-            glDeleteShader(m_shaderid);
+        if (!shaderCompilationStatus(shaderid_, filepath.filename().string())) {
+            glDeleteShader(shaderid_);
             throw std::runtime_error("Shader Compilation Failure");
         }
     }
 
     Shader::~Shader() {
-        glDeleteShader(m_shaderid);
+        glDeleteShader(shaderid_);
     }
 }

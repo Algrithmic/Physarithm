@@ -1,23 +1,24 @@
-#ifndef WINDOW_HPP
-#define WINDOW_HPP
+#ifndef CORE_WINDOW_HPP
+#define CORE_WINDOW_HPP
 
 #include <cstdint>
 #include <string>
 
+#include "Callbacks.hpp"
+
 typedef struct GLFWwindow GLFWwindow;
 
 namespace Core {
-    
     class Window {
     private:
         static constexpr std::int32_t DEFAULT_WIDTH  = 800;
         static constexpr std::int32_t DEFAULT_HEIGHT = 600;
         
-        std::int32_t m_width  = DEFAULT_WIDTH;
-        std::int32_t m_height = DEFAULT_HEIGHT;
-        std::int32_t m_framebuf_width  = 0;
-        std::int32_t m_framebuf_height = 0;
-        GLFWwindow  *m_handle = nullptr;
+        std::int32_t width_  = DEFAULT_WIDTH;
+        std::int32_t height_ = DEFAULT_HEIGHT;
+        std::int32_t framebuf_width_  = 0;
+        std::int32_t framebuf_height_ = 0;
+        GLFWwindow  *handle_ = nullptr;
     
     public:
         Window(std::string const title, 
@@ -25,22 +26,21 @@ namespace Core {
             std::int32_t h = DEFAULT_HEIGHT);
         ~Window();
         
-        Window(Window const &)              = delete;
-        Window &operator = (Window const &) = delete;
-        Window(Window&&)                    = delete;
-        Window &operator = (Window &&)      = delete;
-        
-        std::int32_t width(void)  const noexcept { return m_width;  }
-        std::int32_t height(void) const noexcept { return m_height; }
-        std::int32_t frameBufferWidth(void)  const noexcept { return m_framebuf_width;  }
-        std::int32_t frameBufferHeight(void) const noexcept { return m_framebuf_height; }
-        GLFWwindow  *handle(void) const noexcept { return m_handle; } 
-        
+        Window(Window const &)            = delete;
+        Window &operator=(Window const &) = delete;
+        Window(Window &&)                 = delete;
+        Window &operator=(Window &&)      = delete;
+
+        std::int32_t Width(void)  const noexcept { return width_;  }
+        std::int32_t Height(void) const noexcept { return height_; }
+        std::int32_t FrameBufferWidth(void)  const noexcept { return framebuf_width_;  }
+        std::int32_t FrameBufferHeight(void) const noexcept { return framebuf_height_; }
+        GLFWwindow  *Handle(void) const noexcept { return handle_; }
+
     private:
-        static void errorCallback(int, char const *);
-        static void frameBufferSizeCallback(GLFWwindow *, int, int);
-        static void windowSizeCallback(GLFWwindow *, int, int);
-    };      
-    
+        friend void ErrorCallback(std::int32_t, char const *);
+        friend void FrameBufferSizeCallback(GLFWwindow *, std::int32_t, std::int32_t);
+        friend void WindowSizeCallback(GLFWwindow *, std::int32_t, std::int32_t);
+    };
 }
 #endif

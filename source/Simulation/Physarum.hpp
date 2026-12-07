@@ -1,7 +1,9 @@
-#ifndef PHYSARUM_HPP
-#define PHYSARUM_HPP
+#ifndef SIMULATION_PHYSARUM_HPP
+#define SIMULATION_PHYSARUM_HPP
 
-#include <array>
+#include <vector>
+
+#include "glm/glm.hpp"
 
 #include "GL/Program.hpp"
 #include "GL/VertexArray.hpp"
@@ -9,19 +11,29 @@
 
 
 namespace Simulation {
+    struct Agent {
+        glm::vec2 position_;
+        std::uint16_t angle_;
+
+        Agent();
+        Agent(glm::vec2 position, std::uint16_t angle);
+    };
+
+    struct Mesh {
+        GL::Program program_;
+        GL::VertexBuffer vbo_;
+        GL::VertexArray vao_;
+    };
+
     class Physarum {
     private:
-        GL::Program m_program;
-        GL::VertexArray m_vao;
-        GL::VertexBuffer m_vbo;
-        static constexpr std::array m_vertices = { 
-            // positions        // colors
-            0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // bottom right
-           -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // bottom left
-            0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
-        };
+        std::uint32_t num_agents_;
+        std::vector<Agent> agents_;
+        Mesh agent_mesh_;
+
+        void InitAgentMesh_(void);
     public:
-        Physarum();
+        Physarum(std::uint32_t n, std::int32_t fb_width, std::int32_t fb_height);
         ~Physarum();
 
         Physarum(Physarum const &) = delete;

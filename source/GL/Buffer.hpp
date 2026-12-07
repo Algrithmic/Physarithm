@@ -1,11 +1,11 @@
-#ifndef BUFFER_HPP
-#define BUFFER_HPP
+#ifndef GL_BUFFER_HPP
+#define GL_BUFFER_HPP
 
 #include <cstddef>
 
 namespace GL {
-    // forward declarations 
-    // (C-Style Data Types used to stay consistent with GLAD API)
+    // Forward declarations
+    // (C-style data types used to stay consistent with the GLAD API)
     typedef unsigned int GLenum;
     typedef unsigned int GLuint;
     typedef          int GLint;
@@ -13,22 +13,22 @@ namespace GL {
 
     class Buffer {
     protected:
-        GLuint m_id = 0;
-        GLenum m_target;
+        GLuint id_ = 0;
+        GLenum target_;
         explicit Buffer(GLenum target); // Constructor
         ~Buffer();                      // Destructor
     public:
-        Buffer(Buffer const &)            = delete; // Copy Constructor
-        Buffer &operator=(Buffer const &) = delete; // Copy Assignment
-
-        void bind(void) const noexcept;
-        void upload(void const *data, 
-            std::size_t bytes, 
-            GLenum usage) const noexcept;
-        void update(void const *data, 
-                    std::size_t bytes, 
+        Buffer(Buffer const &)            = delete; // Copy constructor
+        Buffer &operator=(Buffer const &) = delete; // Copy assignment
+        
+        void Bind(void) const noexcept;
+        void Upload(void const *data, 
+                    std::size_t bytes,
+                    GLenum usage) const noexcept;
+        void Update(void const *data,
+                    std::size_t bytes,
                     std::size_t offset = 0) const noexcept;
-        GLuint id(void) const noexcept { return m_id; }
+        GLuint Id(void) const noexcept { return id_; }
     };
 }
 

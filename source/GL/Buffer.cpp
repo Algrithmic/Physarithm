@@ -6,29 +6,27 @@ extern "C" {
 
 #include "GL/Buffer.hpp"
 
-namespace GL
-{
-    Buffer::Buffer(GLenum target) : 
-        m_target(target) 
-    { 
-        glGenBuffers(1, &m_id); 
+namespace GL {
+    Buffer::Buffer(GLenum target) :
+        target_(target) {
+        glGenBuffers(1, &id_);
     }
 
-    Buffer::~Buffer() { 
-        glDeleteBuffers(1, &m_id); 
-    }
-    
-    void Buffer::bind(void) const noexcept { 
-        glBindBuffer(m_target, m_id); 
+    Buffer::~Buffer() {
+        glDeleteBuffers(1, &id_);
     }
 
-    void Buffer::upload(void const *data, std::size_t bytes, GLenum usage) const noexcept {
-        bind();
-        glBufferData(m_target, bytes, data, usage); 
+    void Buffer::Bind(void) const noexcept {
+        glBindBuffer(target_, id_);
     }
 
-    void Buffer::update(void const *data, std::size_t bytes, std::size_t offset) const noexcept {
-        bind();
-        glBufferSubData(m_target, offset, bytes, data);
+    void Buffer::Upload(void const *data, std::size_t bytes, GLenum usage) const noexcept {
+        Bind();
+        glBufferData(target_, bytes, data, usage);
+    }
+
+    void Buffer::Update(void const *data, std::size_t bytes, std::size_t offset) const noexcept {
+        Bind();
+        glBufferSubData(target_, offset, bytes, data);
     }
 }

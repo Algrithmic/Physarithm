@@ -1,5 +1,5 @@
-#ifndef STORAGE_BUFFER_HPP
-#define STORAGE_BUFFER_HPP
+#ifndef GL_STORAGE_BUFFER_HPP
+#define GL_STORAGE_BUFFER_HPP
 
 #include "GL/Buffer.hpp"
 
@@ -8,7 +8,7 @@ namespace GL {
     public:
         StorageBuffer();
 
-        void bindBase(GLuint index) const noexcept;
+        void BindBase(GLuint index) const noexcept;
     };
 }
 

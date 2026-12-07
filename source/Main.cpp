@@ -6,7 +6,7 @@
 int main( void ) {
     try {
         Core::Application app;
-        app.run();
+        app.Run();
     }
     catch (std::exception const &e) {
         std::cerr << "Fatal: " << e.what() << '\n';

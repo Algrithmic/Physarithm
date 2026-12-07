@@ -1,5 +1,5 @@
-#ifndef VERTEX_BUFFER_HPP
-#define VERTEX_BUFFER_HPP
+#ifndef GL_VERTEX_BUFFER_HPP
+#define GL_VERTEX_BUFFER_HPP
 
 #include "GL/Buffer.hpp"
 
