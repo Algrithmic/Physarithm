@@ -7,36 +7,45 @@
 
 #include "GL/Program.hpp"
 #include "GL/VertexArray.hpp"
-#include "GL/VertexBuffer.hpp"
+#include "GL/Buffer.hpp"
 
 
 namespace Simulation {
     struct Agent {
-        glm::vec2 position_;
-        std::uint16_t angle_;
+        glm::vec3 position_;
+        std::uint32_t angle_;
 
         Agent();
-        Agent(glm::vec2 position, std::uint16_t angle);
+        Agent(glm::vec3 position, std::uint32_t angle);
     };
 
-    struct Mesh {
+    struct GraphicsMesh {
         GL::Program program_;
-        GL::VertexBuffer vbo_;
         GL::VertexArray vao_;
+    };
+
+    struct PhysicsMesh {
+        GL::Program program_;
     };
 
     class Physarum {
     private:
         std::uint32_t num_agents_;
         std::vector<Agent> agents_;
-        Mesh agent_mesh_;
-
-        void InitAgentMesh_(void);
+        GL::Buffer buffer_;
+        GraphicsMesh graphics_mesh_;
+        PhysicsMesh physics_mesh_;
     public:
         Physarum(std::uint32_t n, std::int32_t fb_width, std::int32_t fb_height);
         ~Physarum();
 
         Physarum(Physarum const &) = delete;
+
+        void UseGraphicsProgram(void);
+        void UsePhysicsProgram(void);
+    private:
+        void InitGraphics_(float area_width, float area_height);
+        void InitPhysics_(std::uint32_t area_width, std::uint32_t area_height);
     };
 }
 

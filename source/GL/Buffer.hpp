@@ -12,20 +12,24 @@ namespace GL {
     typedef          int GLsizei;
 
     class Buffer {
-    protected:
-        GLuint id_ = 0;
-        GLenum target_;
-        explicit Buffer(GLenum target); // Constructor
-        ~Buffer();                      // Destructor
+    private:
+        GLuint id_;
+
     public:
+        explicit Buffer(void);                      // Constructor
         Buffer(Buffer const &)            = delete; // Copy constructor
-        Buffer &operator=(Buffer const &) = delete; // Copy assignment
+        Buffer &operator=(Buffer const &) = delete; // Copy assignment 
+
+        ~Buffer(void);                              // Destructor 
         
-        void Bind(void) const noexcept;
-        void Upload(void const *data, 
+        void Bind(GLenum target) const noexcept;
+        void BindBase(GLenum target, GLuint index) const noexcept;
+        void Upload(GLenum target,
+                    void const *data,
                     std::size_t bytes,
                     GLenum usage) const noexcept;
-        void Update(void const *data,
+        void Update(GLenum target,
+                    void const *data,
                     std::size_t bytes,
                     std::size_t offset = 0) const noexcept;
         GLuint Id(void) const noexcept { return id_; }

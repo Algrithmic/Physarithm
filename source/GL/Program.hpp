@@ -7,10 +7,10 @@ namespace GL {
     // Forward declarations
     class Shader;
     typedef unsigned  int GLuint;
+    typedef           int GLint;
     typedef           int GLsizei;
     typedef          char GLchar;
     typedef unsigned char GLboolean;
-    typedef           int GLint;
     typedef         float GLfloat;
     
     class Program {
@@ -27,6 +27,8 @@ namespace GL {
         Program &operator=(Program const &) = delete;
 
         GLsizei GetUniformLocation(GLchar const *name);
+        void SetUniform1i(GLint location, GLint const value);
+        void SetUniform1ui(GLint location, GLuint const value);
         void SetUniformMatrix4(GLint location,
                                GLsizei count,
                                GLboolean transpose,

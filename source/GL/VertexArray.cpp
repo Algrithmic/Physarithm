@@ -14,15 +14,15 @@ namespace GL {
         glDeleteVertexArrays(1, &vao_);
     }
 
-    void VertexArray::Bind(void) {
+    void VertexArray::Bind(void) const noexcept {
         glBindVertexArray(vao_);
     }
 
-    void VertexArray::SetAttribute(VertexBuffer &vbo, GLuint location,
+    void VertexArray::SetAttribute(Buffer &buffer, GLuint location,
                                    GLint components, GLsizei stride,
-                                   std::size_t offset, GLuint divisor) {
+                                   std::size_t offset, GLuint divisor) const noexcept {
         Bind();
-        vbo.Bind();
+        buffer.Bind(GL_ARRAY_BUFFER);
         glVertexAttribPointer(location, components, GL_FLOAT, GL_FALSE, stride,
                               reinterpret_cast<void *>(offset));
         glEnableVertexAttribArray(location);

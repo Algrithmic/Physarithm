@@ -7,26 +7,38 @@ extern "C" {
 #include "GL/Buffer.hpp"
 
 namespace GL {
-    Buffer::Buffer(GLenum target) :
-        target_(target) {
+    Buffer::Buffer(void) {
         glGenBuffers(1, &id_);
     }
 
-    Buffer::~Buffer() {
+    Buffer::~Buffer(void) {
         glDeleteBuffers(1, &id_);
     }
 
-    void Buffer::Bind(void) const noexcept {
-        glBindBuffer(target_, id_);
+    void Buffer::Bind(GLenum target) const noexcept {
+        glBindBuffer(target, id_);
     }
 
-    void Buffer::Upload(void const *data, std::size_t bytes, GLenum usage) const noexcept {
-        Bind();
-        glBufferData(target_, bytes, data, usage);
+    void Buffer::BindBase(GLenum target, GLuint index) const noexcept {
+        if (target == GL_SHADER_STORAGE_BUFFER) {
+            glBindBuffer(target, id_);
+            glBindBufferBase(target, index, id_);
+        }
     }
 
-    void Buffer::Update(void const *data, std::size_t bytes, std::size_t offset) const noexcept {
-        Bind();
-        glBufferSubData(target_, offset, bytes, data);
+    void Buffer::Upload(GLenum target, 
+                        void const *data, 
+                        std::size_t bytes, 
+                        GLenum usage) const noexcept {
+        glBindBuffer(target, id_);
+        glBufferData(target, bytes, data, usage);
+    }
+
+    void Buffer::Update(GLenum target, 
+                        void const *data, 
+                        std::size_t bytes, 
+                        std::size_t offset) const noexcept {
+        glBindBuffer(target, id_);
+        glBufferSubData(target, offset, bytes, data);
     }
 }
