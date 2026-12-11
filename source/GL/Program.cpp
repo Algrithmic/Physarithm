@@ -68,6 +68,10 @@ namespace GL {
         return glGetUniformLocation(progid_, name);
     }
 
+    void Program::SetUniform1f(GLint location, GLfloat const value) {
+        glUniform1f(location, value);
+    }
+
     void Program::SetUniform1ui(GLint location, GLuint const value) {
         glUniform1ui(location, value);
     }

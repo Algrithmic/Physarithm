@@ -13,10 +13,10 @@
 namespace Simulation {
     struct Agent {
         glm::vec3 position_;
-        std::uint32_t angle_;
+        float angle_;
 
         Agent();
-        Agent(glm::vec3 position, std::uint32_t angle);
+        Agent(glm::vec3 position, float angle);
     };
 
     struct GraphicsMesh {
@@ -30,7 +30,6 @@ namespace Simulation {
 
     class Physarum {
     private:
-        glm::vec2 simulation_area_;
         std::uint32_t num_agents_;
         std::vector<Agent> agents_;
         GL::Buffer buffer_;
@@ -46,9 +45,10 @@ namespace Simulation {
         void UsePhysicsProgram(void);
 
         void SetSimulationArea(glm::vec2 area);
+        void SetDeltaTime(float delta_time);
     private:
-        void InitGraphics_(void);
-        void InitPhysics_(void);
+        void InitGraphics_(glm::vec2 area);
+        void InitPhysics_(glm::vec2 area);
     };
 }
 

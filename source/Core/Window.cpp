@@ -46,11 +46,21 @@ namespace Core {
         // Window callbacks
         glfwSetFramebufferSizeCallback(handle_, FrameBufferSizeCallback);
         glfwSetWindowSizeCallback(handle_, WindowSizeCallback);
+
+        last_time_ = glfwGetTimerValue();
     }
 
     Window::~Window(void) {
         if (handle_ != nullptr)
             glfwDestroyWindow(handle_);
         glfwTerminate();
+    }
+
+    float Window::GetDeltaTime(void) {
+        std::uint64_t const now = glfwGetTimerValue();
+        float elapsed = static_cast<float>(now - last_time_) / static_cast<float>(glfwGetTimerFrequency());
+        last_time_ = now;
+
+        return elapsed;
     }
 }

@@ -27,6 +27,7 @@ namespace GL {
         Program &operator=(Program const &) = delete;
 
         GLsizei GetUniformLocation(GLchar const *name);
+        void SetUniform1f(GLint location, GLfloat const value);
         void SetUniform1i(GLint location, GLint const value);
         void SetUniform1ui(GLint location, GLuint const value);
         void SetUniformMatrix4(GLint location,

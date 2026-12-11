@@ -13,13 +13,14 @@ namespace Core {
     private:
         static constexpr std::int32_t DEFAULT_WIDTH  = 800;
         static constexpr std::int32_t DEFAULT_HEIGHT = 600;
-        
+
         bool dirty_ = false;
-        std::int32_t width_  = DEFAULT_WIDTH;
-        std::int32_t height_ = DEFAULT_HEIGHT;
-        std::int32_t framebuf_width_  = 0;
-        std::int32_t framebuf_height_ = 0;
-        GLFWwindow  *handle_ = nullptr;
+        std::int32_t  width_  = DEFAULT_WIDTH;
+        std::int32_t  height_ = DEFAULT_HEIGHT;
+        std::int32_t  framebuf_width_  = 0;
+        std::int32_t  framebuf_height_ = 0;
+        std::uint64_t last_time_ = 0;
+        GLFWwindow   *handle_ = nullptr;
     
     public:
         Window(std::string const title, 
@@ -40,6 +41,8 @@ namespace Core {
         std::int32_t FrameBufferWidth(void)  const noexcept { return framebuf_width_;  }
         std::int32_t FrameBufferHeight(void) const noexcept { return framebuf_height_; }
         GLFWwindow  *Handle(void) const noexcept { return handle_; }
+
+        float GetDeltaTime(void);
 
     private:
         friend void ErrorCallback(std::int32_t, char const *);

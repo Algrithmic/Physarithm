@@ -16,16 +16,15 @@ extern "C" {
 namespace Simulation {
     Agent::Agent() :
         position_(0.0f, 0.0f, 0.0f),
-        angle_(rand() % 360) {}
+        angle_(glm::radians(static_cast<float>(rand() % 360))) {}
 
-    Agent::Agent(glm::vec3 position, std::uint32_t angle) :
+    Agent::Agent(glm::vec3 position, float angle) :
         position_(position),
         angle_(angle) {}
 
     Physarum::Physarum(
         std::uint32_t n,
         glm::vec2 area) : 
-            simulation_area_(area),
             num_agents_(n),
             buffer_(),
             graphics_mesh_{
@@ -40,8 +39,8 @@ namespace Simulation {
         for (std::size_t i = 0; i < n; i++) {
             agents_.emplace_back(Agent());
         }
-        InitGraphics_();
-        InitPhysics_();
+        InitGraphics_(area);
+        InitPhysics_(area);
     }
 
     Physarum::~Physarum() {
@@ -57,7 +56,7 @@ namespace Simulation {
         physics_mesh_.program_.Use();
     }
 
-    void Physarum::InitGraphics_(void) {
+    void Physarum::InitGraphics_(glm::vec2 area) {
         buffer_.Bind(GL_ARRAY_BUFFER);
         graphics_mesh_.vao_.Bind();
 
@@ -70,8 +69,8 @@ namespace Simulation {
         graphics_mesh_.vao_.SetAttribute(buffer_, 0, 2, sizeof(Agent), 0);
         graphics_mesh_.program_.Use();
         
-        float halfwidth  = simulation_area_.x  / 2;
-        float halfheight = simulation_area_.y / 2;
+        float halfwidth  = area.x  / 2;
+        float halfheight = area.y / 2;
         glm::mat4 projection = glm::ortho(
             -halfwidth,  halfwidth,     // left,   right
             -halfheight, halfheight,    // bottom, top
@@ -85,7 +84,7 @@ namespace Simulation {
             glm::value_ptr(projection));
     }
 
-    void Physarum::InitPhysics_(void) {
+    void Physarum::InitPhysics_(glm::vec2 area) {
         buffer_.Bind(GL_SHADER_STORAGE_BUFFER);
         
         buffer_.Upload(
@@ -102,17 +101,15 @@ namespace Simulation {
             agents_.size());
         physics_mesh_.program_.SetUniform1ui(
             physics_mesh_.program_.GetUniformLocation("frame_width"), 
-            static_cast<std::uint32_t>(simulation_area_.x));
+            static_cast<std::uint32_t>(area.x));
         physics_mesh_.program_.SetUniform1ui(
             physics_mesh_.program_.GetUniformLocation("frame_height"), 
-            static_cast<std::uint32_t>(simulation_area_.y));
+            static_cast<std::uint32_t>(area.y));
     }
 
     void Physarum::SetSimulationArea(glm::vec2 area) {
-        simulation_area_ = area;
-
-        float halfwidth  = simulation_area_.x / 2;
-        float halfheight = simulation_area_.y / 2;
+        float halfwidth  = area.x / 2;
+        float halfheight = area.y / 2;
         glm::mat4 projection = glm::ortho(
             -halfwidth,  halfwidth,     // left,   right
             -halfheight, halfheight,    // bottom, top
@@ -124,5 +121,11 @@ namespace Simulation {
             1, 
             GL_FALSE, 
             glm::value_ptr(projection));
+    }
+
+    void Physarum::SetDeltaTime(float delta_time) {
+        physics_mesh_.program_.SetUniform1f(
+            physics_mesh_.program_.GetUniformLocation("delta_time"), 
+            delta_time);
     }
 }

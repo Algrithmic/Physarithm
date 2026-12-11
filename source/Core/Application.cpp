@@ -10,7 +10,7 @@ extern "C" {
 
 
 namespace Core {
-    static constexpr std::uint32_t NUM_ENTITIES = 512;
+    static constexpr std::uint32_t NUM_ENTITIES = 128;
 
     Application::Application() :
         state_(State::UNINITIALIZED),
@@ -23,15 +23,8 @@ namespace Core {
 
     void Application::Run() {
         while(!glfwWindowShouldClose(window_.Handle())) {
-            // update physics
-            physarum_.UsePhysicsProgram();
-            glDispatchCompute((NUM_ENTITIES + 255) / 256, 1, 1);
-            glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT | GL_VERTEX_ATTRIB_ARRAY_BARRIER_BIT);
-            
-            // update graphics
-            physarum_.UseGraphicsProgram();
-            glPointSize(5.0f);
-            glDrawArrays(GL_POINTS, 0, NUM_ENTITIES);
+            UpdatePhysics();
+            UpdateGraphics();
 
             glfwSwapBuffers(window_.Handle());
             glfwPollEvents();
@@ -40,6 +33,8 @@ namespace Core {
 
     void Application::UpdatePhysics(void) {
         physarum_.UsePhysicsProgram();
+
+        physarum_.SetDeltaTime(window_.GetDeltaTime());
 
         glDispatchCompute((NUM_ENTITIES + 255) / 256, 1, 1);
         glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT | GL_VERTEX_ATTRIB_ARRAY_BARRIER_BIT);
@@ -55,7 +50,7 @@ namespace Core {
             window_.SetDirty(false);
         }
 
-        glPointSize(5.0f);
+        glPointSize(1.0f);
         glDrawArrays(GL_POINTS, 0, NUM_ENTITIES);
     }
 }
