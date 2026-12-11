@@ -24,8 +24,8 @@ namespace Simulation {
 
     Physarum::Physarum(
         std::uint32_t n,
-        std::int32_t fb_width, 
-        std::int32_t fb_height) : 
+        glm::vec2 area) : 
+            simulation_area_(area),
             num_agents_(n),
             buffer_(),
             graphics_mesh_{
@@ -40,8 +40,8 @@ namespace Simulation {
         for (std::size_t i = 0; i < n; i++) {
             agents_.emplace_back(Agent());
         }
-        InitGraphics_(static_cast<float>(fb_width), static_cast<float>(fb_height));
-        InitPhysics_(fb_width, fb_height);
+        InitGraphics_();
+        InitPhysics_();
     }
 
     Physarum::~Physarum() {
@@ -57,7 +57,7 @@ namespace Simulation {
         physics_mesh_.program_.Use();
     }
 
-    void Physarum::InitGraphics_(float area_width, float area_height) {
+    void Physarum::InitGraphics_(void) {
         buffer_.Bind(GL_ARRAY_BUFFER);
         graphics_mesh_.vao_.Bind();
 
@@ -70,8 +70,8 @@ namespace Simulation {
         graphics_mesh_.vao_.SetAttribute(buffer_, 0, 2, sizeof(Agent), 0);
         graphics_mesh_.program_.Use();
         
-        float halfwidth  = area_width  / 2;
-        float halfheight = area_height / 2;
+        float halfwidth  = simulation_area_.x  / 2;
+        float halfheight = simulation_area_.y / 2;
         glm::mat4 projection = glm::ortho(
             -halfwidth,  halfwidth,     // left,   right
             -halfheight, halfheight,    // bottom, top
@@ -85,7 +85,7 @@ namespace Simulation {
             glm::value_ptr(projection));
     }
 
-    void Physarum::InitPhysics_(std::uint32_t area_width, std::uint32_t area_height) {
+    void Physarum::InitPhysics_(void) {
         buffer_.Bind(GL_SHADER_STORAGE_BUFFER);
         
         buffer_.Upload(
@@ -102,9 +102,27 @@ namespace Simulation {
             agents_.size());
         physics_mesh_.program_.SetUniform1ui(
             physics_mesh_.program_.GetUniformLocation("frame_width"), 
-            area_width);
+            static_cast<std::uint32_t>(simulation_area_.x));
         physics_mesh_.program_.SetUniform1ui(
             physics_mesh_.program_.GetUniformLocation("frame_height"), 
-            area_height);
+            static_cast<std::uint32_t>(simulation_area_.y));
+    }
+
+    void Physarum::SetSimulationArea(glm::vec2 area) {
+        simulation_area_ = area;
+
+        float halfwidth  = simulation_area_.x / 2;
+        float halfheight = simulation_area_.y / 2;
+        glm::mat4 projection = glm::ortho(
+            -halfwidth,  halfwidth,     // left,   right
+            -halfheight, halfheight,    // bottom, top
+            -1.0f,       1.0f           // near,   far
+        );
+
+        graphics_mesh_.program_.SetUniformMatrix4(
+            graphics_mesh_.program_.GetUniformLocation("projection"), 
+            1, 
+            GL_FALSE, 
+            glm::value_ptr(projection));
     }
 }

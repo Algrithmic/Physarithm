@@ -14,6 +14,7 @@ namespace Core {
         static constexpr std::int32_t DEFAULT_WIDTH  = 800;
         static constexpr std::int32_t DEFAULT_HEIGHT = 600;
         
+        bool dirty_ = false;
         std::int32_t width_  = DEFAULT_WIDTH;
         std::int32_t height_ = DEFAULT_HEIGHT;
         std::int32_t framebuf_width_  = 0;
@@ -30,6 +31,9 @@ namespace Core {
         Window &operator=(Window const &) = delete;
         Window(Window &&)                 = delete;
         Window &operator=(Window &&)      = delete;
+        
+        bool IsDirty(void) const noexcept  { return dirty_;  }
+        void SetDirty(bool value) noexcept { dirty_ = value; }
 
         std::int32_t Width(void)  const noexcept { return width_;  }
         std::int32_t Height(void) const noexcept { return height_; }

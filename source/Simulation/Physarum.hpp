@@ -30,22 +30,25 @@ namespace Simulation {
 
     class Physarum {
     private:
+        glm::vec2 simulation_area_;
         std::uint32_t num_agents_;
         std::vector<Agent> agents_;
         GL::Buffer buffer_;
         GraphicsMesh graphics_mesh_;
         PhysicsMesh physics_mesh_;
     public:
-        Physarum(std::uint32_t n, std::int32_t fb_width, std::int32_t fb_height);
+        Physarum(std::uint32_t n, glm::vec2 area);
         ~Physarum();
 
         Physarum(Physarum const &) = delete;
 
         void UseGraphicsProgram(void);
         void UsePhysicsProgram(void);
+
+        void SetSimulationArea(glm::vec2 area);
     private:
-        void InitGraphics_(float area_width, float area_height);
-        void InitPhysics_(std::uint32_t area_width, std::uint32_t area_height);
+        void InitGraphics_(void);
+        void InitPhysics_(void);
     };
 }
 

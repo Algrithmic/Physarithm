@@ -7,6 +7,7 @@ extern "C" {
 
 #include "Core/Window.hpp"
 #include "Core/Callbacks.hpp"
+#include "Simulation/Physarum.hpp"
 
 namespace Core {
     void ErrorCallback(std::int32_t code, char const *description) { 
@@ -20,9 +21,11 @@ namespace Core {
             return;
         }
 
-        self->framebuf_width_ = fb_width;
+        self->framebuf_width_  = fb_width;
         self->framebuf_height_ = fb_height;
         glViewport(0, 0, fb_width, fb_height);
+
+        self->SetDirty(true);
     }
 
     void WindowSizeCallback(GLFWwindow *window, std::int32_t width, std::int32_t height) {
@@ -34,5 +37,7 @@ namespace Core {
 
         self->width_  = width;
         self->height_ = height;
+
+        self->SetDirty(true);
     }
 }
