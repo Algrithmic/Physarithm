@@ -116,11 +116,20 @@ namespace Simulation {
             -1.0f,       1.0f           // near,   far
         );
 
+        graphics_mesh_.program_.Use();
         graphics_mesh_.program_.SetUniformMatrix4(
             graphics_mesh_.program_.GetUniformLocation("projection"), 
             1, 
             GL_FALSE, 
             glm::value_ptr(projection));
+
+        physics_mesh_.program_.Use();
+        physics_mesh_.program_.SetUniform1ui(
+            physics_mesh_.program_.GetUniformLocation("frame_width"), 
+            static_cast<std::uint32_t>(area.x));
+        physics_mesh_.program_.SetUniform1ui(
+            physics_mesh_.program_.GetUniformLocation("frame_height"), 
+            static_cast<std::uint32_t>(area.y));
     }
 
     void Physarum::SetDeltaTime(float delta_time) {

@@ -28,6 +28,8 @@ namespace Core {
 
             glfwSwapBuffers(window_.Handle());
             glfwPollEvents();
+
+            UpdateSettings();
         }
     }
 
@@ -43,14 +45,16 @@ namespace Core {
     void Application::UpdateGraphics(void) {
         physarum_.UseGraphicsProgram();
 
+        glPointSize(3.0f);
+        glDrawArrays(GL_POINTS, 0, NUM_ENTITIES);
+    }
+
+    void Application::UpdateSettings(void) {
         if (window_.IsDirty()) {
             physarum_.SetSimulationArea(
                 glm::vec2{window_.FrameBufferWidth(),
                           window_.FrameBufferHeight()});
             window_.SetDirty(false);
         }
-
-        glPointSize(1.0f);
-        glDrawArrays(GL_POINTS, 0, NUM_ENTITIES);
     }
 }

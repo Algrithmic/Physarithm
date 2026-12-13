@@ -30,6 +30,7 @@ namespace Core {
 
         void UpdatePhysics(void);
         void UpdateGraphics(void);
+        void UpdateSettings(void);
     };
 }
 #endif
